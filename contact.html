@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact, Tom Michaut</title>
+  <meta name="description" data-i18n-content="meta.description" content="Portfolio de Tom Michaut, étudiant à Isart Digital. Recherche un stage ou une alternance en gameplay programming, du 1er février au 30 avril 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tom-michaut.github.io/contact.html">
+  <meta property="og:title" content="Contact, Tom Michaut">
+  <meta property="og:description" data-i18n-content="meta.description" content="Portfolio de Tom Michaut, étudiant à Isart Digital. Recherche un stage ou une alternance en gameplay programming, du 1er février au 30 avril 2027.">
+  <link rel="icon" href="data:,">
+  <script src="js/preferences.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/projets.js" defer></script>
+  <script src="js/textes.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="contact">
+  <header class="entete" id="entete">
+    <noscript>
+      <div class="conteneur entete-ligne">
+        <a class="nom" href="index.html">Tom Michaut</a>
+        <nav class="menu">
+          <a href="games.html">Jeux</a>
+          <a href="prototypes.html">Prototypes</a>
+          <a href="about.html">À propos</a>
+          <a class="bouton bouton-secondaire" href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </noscript>
+  </header>
+
+  <main id="contenu">
+
+    <section>
+      <div class="conteneur conteneur-etroit">
+        <h1 data-i18n="contact.titre">Contact</h1>
+        <p id="intro" data-i18n="contact.intro">Pour un stage ou une alternance, écrivez-moi par e-mail ou sur LinkedIn.</p>
+        <p id="avertissement" class="statut" data-i18n-mail="contact.sansEnvoi">Le formulaire n'envoie pas encore les messages. Écrivez-moi à <a href="mailto:tom2007michaut@gmail.com">tom2007michaut@gmail.com</a>.</p>
+
+        <!-- method="dialog" : sans JavaScript, rien ne part ni ne passe dans l'adresse de la page -->
+        <form id="formulaire" method="dialog">
+          <label for="nom" data-i18n="contact.nom">Nom</label>
+          <input id="nom" name="name" type="text" autocomplete="name" required
+                 placeholder="Votre nom" data-i18n-placeholder="contact.nomAide"
+                 data-erreur="Indiquez votre nom." data-i18n-erreur="contact.nomErreur">
+
+          <label for="email" data-i18n="contact.email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required
+                 placeholder="Votre adresse e-mail" data-i18n-placeholder="contact.emailAide"
+                 data-erreur="Indiquez une adresse e-mail valide." data-i18n-erreur="contact.emailErreur">
+
+          <label for="message" data-i18n="contact.message">Message</label>
+          <textarea id="message" name="message" rows="6" required
+                    placeholder="Votre message" data-i18n-placeholder="contact.messageAide"
+                    data-erreur="Écrivez votre message." data-i18n-erreur="contact.messageErreur"></textarea>
+
+          <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button type="submit" class="bouton bouton-principal bouton-large" data-i18n="contact.envoyer">Envoyer le message</button>
+        </form>
+
+        <div role="status">
+          <p id="statut" class="statut" hidden></p>
+        </div>
+
+        <p class="mention">
+          <span class="a-completer" data-i18n="contact.mentionUsage">[à compléter par Tom : à quoi servent les informations envoyées]</span>
+          <span id="mention-service" data-i18n="contact.mentionService" hidden>Votre message passe par le service Web3Forms.</span>
+        </p>
+
+        <p class="adresse"><a href="mailto:tom2007michaut@gmail.com">tom2007michaut@gmail.com</a></p>
+        <p class="actions">
+          <a id="mail" class="bouton bouton-secondaire" data-i18n="contact.mail"
+             href="mailto:tom2007michaut@gmail.com?subject=Stage%20ou%20alternance%20en%20gameplay%20programming&amp;body=Bonjour%20Tom%2C%0D%0A%0D%0AJ%27ai%20vu%20votre%20portfolio%20et%20je%20souhaite%20%C3%A9changer%20avec%20vous.%0D%0A%0D%0AEntreprise%20%3A%0D%0APoste%20%3A%0D%0A%0D%0ACordialement%2C">M'écrire par e-mail</a>
+          <a class="bouton bouton-secondaire" href="https://www.linkedin.com/in/tom-michaut-456750358/" data-i18n="contact.linkedin">Voir mon profil LinkedIn</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied" id="pied"></footer>
+</body>
+</html>

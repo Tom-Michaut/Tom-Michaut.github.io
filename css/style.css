@@ -1,0 +1,532 @@
+:root {
+  color-scheme: dark;
+  --fond: #0d1526;
+  --fond-alterne: #121c31;
+  --champ: #26344f;
+  --bordure: #66789b;
+  --trait: #2b3a58;
+  --texte: #e8edf7;
+  --texte-doux: #b3bfd6;
+  --lien: #8fb8ff;
+  --bouton: #2563eb;
+  --bouton-survol: #1d4ed8;
+  --bouton-texte: #ffffff;
+  --a-completer: #ffd166;
+  --cadre: var(--bordure);
+  --rayon: 8px;
+}
+
+:root[data-theme="clair"] {
+  color-scheme: light;
+  --fond: #faf6ec;
+  --fond-alterne: #f3eddd;
+  --champ: #ece8f7;
+  --bordure: #6f6a85;
+  --trait: #ded6c2;
+  --texte: #1f1b2e;
+  --texte-doux: #4d485e;
+  --lien: #4338ca;
+  --bouton: #4f46e5;
+  --bouton-survol: #4338ca;
+  --a-completer: #855000;
+  --cadre: var(--lien);
+}
+
+html.traduction body {
+  visibility: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 7.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: var(--lien);
+}
+
+:focus-visible {
+  outline: 3px solid var(--lien);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.conteneur-etroit {
+  max-width: 36rem;
+}
+
+section {
+  padding: 3rem 0;
+}
+
+section:nth-of-type(even) {
+  background: var(--fond-alterne);
+}
+
+.evitement {
+  position: absolute;
+  left: -999rem;
+}
+
+.evitement:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--champ);
+}
+
+/* Barre : nom à gauche, liens puis Contact à droite. Sur téléphone, les liens passent sous le nom.
+   L'ordre affiché reste celui du code, donc celui de la tabulation. */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--fond);
+  border-bottom: 1px solid var(--trait);
+}
+
+.entete-ligne {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.nom {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--texte);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+  width: 100%;
+}
+
+.menu a:not(.bouton) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--texte-doux);
+  text-decoration: none;
+}
+
+.menu a:not(.bouton):hover,
+.menu a:not(.bouton)[aria-current="page"] {
+  color: var(--texte);
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+}
+
+.menu .bouton {
+  padding: 0.4rem 0.8rem;
+  border-color: var(--cadre);
+}
+
+.menu .bouton[aria-current="page"] {
+  background: var(--champ);
+}
+
+/* Langue et jour/nuit : à côté du nom sur téléphone, avant Contact sur grand écran. */
+.reglages {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reglage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-radius: 50%;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reglage:hover {
+  background: var(--champ);
+}
+
+.icone-lune,
+:root[data-theme="clair"] .icone-soleil {
+  display: none;
+}
+
+:root[data-theme="clair"] .icone-lune {
+  display: block;
+}
+
+@media (min-width: 40rem) {
+  .reglages {
+    position: static;
+  }
+
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  .menu {
+    justify-content: flex-end;
+    column-gap: 1.5rem;
+    width: auto;
+  }
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: var(--rayon);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton-principal {
+  background: var(--bouton);
+  color: var(--bouton-texte);
+}
+
+.bouton-principal:hover {
+  background: var(--bouton-survol);
+}
+
+.bouton-secondaire {
+  border-color: var(--bordure);
+  color: var(--texte);
+}
+
+.bouton-secondaire:hover {
+  background: var(--champ);
+}
+
+.bouton-large {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.accueil p {
+  max-width: 40rem;
+}
+
+.metier {
+  color: var(--lien);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.recherche {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.a-completer {
+  color: var(--a-completer);
+  border: 1px dashed var(--a-completer);
+  padding: 0 0.25rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Cartes des listes : toute la carte mène à la page du projet */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+}
+
+.carte {
+  position: relative;
+  overflow: hidden;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+}
+
+.carte:hover {
+  border-color: var(--bordure);
+}
+
+.carte-texte {
+  padding: 1rem;
+}
+
+.carte h2,
+.carte h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.carte h2 a::after,
+.carte h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.carte p {
+  margin: 0 0 0.5rem;
+}
+
+.carte-role {
+  color: var(--texte-doux);
+}
+
+.carte .media {
+  border-radius: 0;
+}
+
+/* Page d'un projet */
+.retour a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.projet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-top: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .projet {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 2rem;
+  }
+}
+
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+  background: var(--champ);
+  border-radius: var(--rayon);
+  text-align: center;
+}
+
+.fiche {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.fiche dt {
+  color: var(--texte-doux);
+}
+
+.fiche dd {
+  margin: 0;
+}
+
+/* About me */
+h1 + h2 {
+  margin-top: 1.5rem;
+}
+
+.etape {
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--trait);
+}
+
+.etape p {
+  margin: 0;
+}
+
+.etape ul {
+  margin: 0.5rem 0 0;
+}
+
+.periode {
+  color: var(--texte-doux);
+}
+
+.etape + h3 {
+  margin-top: 2rem;
+}
+
+.competences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 2rem;
+}
+
+/* Contact */
+label {
+  display: block;
+  margin: 1rem 0 0.35rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  background: var(--champ);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--texte-doux);
+  opacity: 1;
+}
+
+.statut {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--a-completer);
+  border-radius: var(--rayon);
+}
+
+/* Champ piège contre les robots : jamais affiché */
+.piege {
+  display: none;
+}
+
+.mention {
+  margin-top: 1rem;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+.adresse {
+  margin-top: 2rem;
+}
+
+.pied {
+  padding: 1.5rem 0 5rem;
+  border-top: 1px solid var(--trait);
+  color: var(--texte-doux);
+}
+
+.retour-haut {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--champ);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+/* visibility, pour que le script puisse encore mesurer le bouton quand il est caché */
+.retour-haut.cache {
+  visibility: hidden;
+}
